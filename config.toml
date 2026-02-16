@@ -1,0 +1,67 @@
+rpc_url_ws = "${RPC_URL_WS}"
+eth_rpc_url_ws = "${ETH_RPC_URL_WS}"
+max_concurrent = 1
+cooldown_secs = 15
+priority_fee_gwei = 2.0  # Gas priority fee: 1=low, 2=normal, 5=fast, 10+=urgent
+
+# Global fee configuration (applies to all strategies)
+hl_taker_fee_bps = 2.0
+dex_gas_fee_usd = 0.0001
+slippage_bps = 100.0
+
+# Execution settings
+[execution]
+dry_run = true  # Set to false for real trading
+max_slippage_bps = 50.0
+order_timeout_seconds = 30
+reversal_enabled = true
+
+# ============================================================================
+# STRATEGIES - Copy entire [[strategies]] block to add more pairs
+# ============================================================================
+
+[[strategies]]
+name = "HYPE/USDC Arbitrage"
+enabled = true
+
+# DEX (UniswapV3)
+pool_address = "0xe712d505572b3f84c1b4deb99e1beab9dd0e23c9"
+router_address = "0x6D99e7f6747AF2cDbB5164b6DD50e40D4fDe1e77"
+fee = 3000
+
+# Tokens (MUST match UniswapV3 pool order - tokens ordered by address)
+# To find pool order, compare addresses: if address_A < address_B, then A=token0, B=token1
+token0_address = "0x5555555555555555555555555555555555555555"  # HYPE (lower address)
+token1_address = "0xb88339cb7199b77e23db6e890353e22632ba630f"  # USDC (higher address)
+token0_decimals = 18
+token1_decimals = 6
+token0_symbol = "HYPE"
+token1_symbol = "USDC"
+token1_is_stable = true  # true if token1 is USDC/USDT, false if token0 is USDC/USDT
+
+# Hyperliquid (coin symbol only, not pair)
+hyperliquid_coin = "HYPE"
+
+# Strategy Parameters
+order_size_usd = 20.0
+min_profit_bps = 15.0
+
+# ============================================================================
+# ADD MORE STRATEGIES - Just copy the block above
+# ============================================================================
+# [[strategies]]
+# name = "ETH/USDC Cross-Exchange Arb"
+# enabled = false
+# pool_address = "0x..."
+# router_address = "0x6D99e7f6747AF2cDbB5164b6DD50e40D4fDe1e77"
+# fee = 3000
+# token0_address = "0x..."  # ETH (check which has lower address)
+# token1_address = "0x..."  # USDC
+# token0_decimals = 18
+# token1_decimals = 6
+# token0_symbol = "ETH"
+# token1_symbol = "USDC"
+# token1_is_stable = true
+# hyperliquid_coin = "@0"
+# order_size_usd = 50.0
+# min_profit_bps = 10.0
